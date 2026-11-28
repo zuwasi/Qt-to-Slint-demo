@@ -1,0 +1,1901 @@
+{
+  "schema": "esl.mythos-cve-vex.v2",
+  "generated_utc": "2026-11-28T22:06:15.779985+00:00",
+  "project": "Qt-to-Slint-demo (GPL-3.0-only, Slint v1.19.1 commit 5d235f5fbf237c74d18c1c6af4dd1821fe46acd0)",
+  "baseline_verification_scope": {
+    "note": "Baseline builds and CTest runs verify the CURRENT delivered versions only (never proposed unperformed upgrades). Every unperformed upgrade below has fix.verification.* = not_run (closes R045-1).",
+    "windows_build_and_ctest": "gate3-evidence/win-remediated-v2-build.log (CTest 2/2 PASS, OUTER_EXIT=0)",
+    "wsl2_build_and_ctest": "gate3-evidence/wsl-remediated-v2-build.log (CTest 2/2 PASS, OUTER_EXIT=0)",
+    "arm64_hardened_v4_walkthrough": "gate3-evidence/qemu-arm64-app-run-v8b-pos-hardened.log (core test + 9-stage UI PASS, OUTER_EXIT=0)"
+  },
+  "summary": {
+    "total_vex_records": 38,
+    "cargo_osv_advisories_reconciled": 11,
+    "cargo_real_security_advisories": 1,
+    "cargo_informational_unmaintained_notices": 10,
+    "sbomator_delivered_orphaned_nvd_tiff_false_positives": 50,
+    "grype_upstream_slint_checkout_excluded_advisories": 11,
+    "arm64_bundled_debian12_queries_normalized": 20,
+    "arm64_bundled_debian12_osv_entries_accounted": 41,
+    "arm64_bundled_debian12_per_cve_absent_cli_or_glx_exemptions": 7,
+    "arm64_bundled_debian12_retained_under_investigation": 34,
+    "arm64_bundled_debian12_osv_fixed_events_recorded": 0,
+    "wsl2_host_ubuntu2404_osv_entries_accounted": 8,
+    "claim_hygiene_note": "Never claim 'CVE-free' or 'zero vulnerabilities'. First-party C++20/Slint code has 0 known CVEs; upstream Cargo has 1 unreachable DoS (RUSTSEC-2026-0592 on url@2.5.8) and 7 in-graph unmaintained notices; bundled Debian 12 ARM64 OS libs carry 41 Debian:12 OSV entries (7 per-CVE absent CLI/GLX exemptions, 34 retained under_investigation; 0 fixed-version events recorded in OSV Debian:12 as of 2026-11-28)."
+  },
+  "findings": [
+    {
+      "cve": "RUSTSEC-2025-0141",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:cargo/bincode@2.0.1",
+      "scanner_detected_version": "2.0.1",
+      "actual_component": "pkg:cargo/bincode@2.0.1",
+      "actual_version": "2.0.1",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Informational RustSec `unmaintained` notice (no CVE / no vulnerability exploit). Furthermore, native-host feature-selected `cargo tree --locked` across all 5 v7 build contexts confirms `bincode` is absent from every delivered runtime and host compiler candidate graph.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2025-0141.json",
+          "finding": "OSV RUSTSEC-2025-0141: Bincode is unmaintained (informational=unmaintained)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 native-host feature-selected cargo tree graphs."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_workspace_crate",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; component is not present in any of the 5 build contexts.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "RUSTSEC-2026-0543",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:cargo/chrono@0.4.45",
+      "scanner_detected_version": "0.4.45",
+      "actual_component": "pkg:cargo/chrono@0.4.45",
+      "actual_version": "0.4.45",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "advisory_kind": "informational_unmaintained_notice",
+      "confidence": "high",
+      "reason": "Upstream RustSec informational `unmaintained` maintenance notice (no CVE, no CVSS, no known security vulnerability). Present in v7 context(s): windows_x64_runtime, wsl2_linux_x64_runtime, arm64_linuxkms_runtime (scope=runtime). Retained explicitly under investigation for lifecycle governance.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2026-0543.json",
+          "finding": "OSV RUSTSEC-2026-0543: chrono is unmaintained (database_specific.informational='unmaintained', cvss=null)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Present in v7 contexts: ['windows_x64_runtime', 'wsl2_linux_x64_runtime', 'arm64_linuxkms_runtime']"
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "windows_x64_runtime:i-slint-core@1.19.1",
+          "wsl2_linux_x64_runtime:i-slint-core@1.19.1",
+          "arm64_linuxkms_runtime:i-slint-core@1.19.1"
+        ],
+        "call_sites": [],
+        "scope": "runtime",
+        "transitive_blockers": [
+          "Upstream Slint v1.19.1 dependency graph"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "Track upstream Slint crate replacements in future Slint minor releases (no active security flaw to patch).",
+      "ai_exchange": null
+    },
+    {
+      "cve": "RUSTSEC-2024-0436",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:cargo/paste@1.0.15",
+      "scanner_detected_version": "1.0.15",
+      "actual_component": "pkg:cargo/paste@1.0.15",
+      "actual_version": "1.0.15",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "advisory_kind": "informational_unmaintained_notice",
+      "confidence": "high",
+      "reason": "Upstream RustSec informational `unmaintained` maintenance notice (no CVE, no CVSS, no known security vulnerability). Present in v7 context(s): windows_x64_runtime, wsl2_linux_x64_runtime, arm64_linuxkms_runtime, build_tool_slint_compiler_windows, build_tool_slint_compiler_linux (scope=build). Retained explicitly under investigation for lifecycle governance.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2024-0436.json",
+          "finding": "OSV RUSTSEC-2024-0436: paste - no longer maintained (database_specific.informational='unmaintained', cvss=null)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Present in v7 contexts: ['windows_x64_runtime', 'wsl2_linux_x64_runtime', 'arm64_linuxkms_runtime', 'build_tool_slint_compiler_windows', 'build_tool_slint_compiler_linux']"
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "windows_x64_runtime:rav1e@0.8.1",
+          "wsl2_linux_x64_runtime:rav1e@0.8.1",
+          "arm64_linuxkms_runtime:rav1e@0.8.1",
+          "build_tool_slint_compiler_windows:rav1e@0.8.1",
+          "build_tool_slint_compiler_linux:rav1e@0.8.1"
+        ],
+        "call_sites": [],
+        "scope": "build",
+        "transitive_blockers": [
+          "Upstream Slint v1.19.1 dependency graph"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "Track upstream Slint crate replacements in future Slint minor releases (no active security flaw to patch).",
+      "ai_exchange": null
+    },
+    {
+      "cve": "RUSTSEC-2026-0441",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:cargo/pin-utils@0.1.1",
+      "scanner_detected_version": "0.1.1",
+      "actual_component": "pkg:cargo/pin-utils@0.1.1",
+      "actual_version": "0.1.1",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "advisory_kind": "informational_unmaintained_notice",
+      "confidence": "high",
+      "reason": "Upstream RustSec informational `unmaintained` maintenance notice (no CVE, no CVSS, no known security vulnerability). Present in v7 context(s): windows_x64_runtime, wsl2_linux_x64_runtime, arm64_linuxkms_runtime, build_tool_slint_compiler_windows, build_tool_slint_compiler_linux (scope=runtime). Retained explicitly under investigation for lifecycle governance.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2026-0441.json",
+          "finding": "OSV RUSTSEC-2026-0441: `pin-utils` is unmaintained (database_specific.informational='unmaintained', cvss=null)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Present in v7 contexts: ['windows_x64_runtime', 'wsl2_linux_x64_runtime', 'arm64_linuxkms_runtime', 'build_tool_slint_compiler_windows', 'build_tool_slint_compiler_linux']"
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "windows_x64_runtime:spin_on@0.1.1",
+          "wsl2_linux_x64_runtime:spin_on@0.1.1",
+          "arm64_linuxkms_runtime:spin_on@0.1.1",
+          "build_tool_slint_compiler_windows:spin_on@0.1.1",
+          "build_tool_slint_compiler_linux:spin_on@0.1.1"
+        ],
+        "call_sites": [],
+        "scope": "runtime",
+        "transitive_blockers": [
+          "Upstream Slint v1.19.1 dependency graph"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "Track upstream Slint crate replacements in future Slint minor releases (no active security flaw to patch).",
+      "ai_exchange": null
+    },
+    {
+      "cve": "RUSTSEC-2026-0206",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:cargo/rustybuzz@0.20.1",
+      "scanner_detected_version": "0.20.1",
+      "actual_component": "pkg:cargo/rustybuzz@0.20.1",
+      "actual_version": "0.20.1",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Informational RustSec `unmaintained` notice (no CVE / no vulnerability exploit). Furthermore, native-host feature-selected `cargo tree --locked` across all 5 v7 build contexts confirms `rustybuzz` is absent from every delivered runtime and host compiler candidate graph.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2026-0206.json",
+          "finding": "OSV RUSTSEC-2026-0206: `rustybuzz` is unmaintained (informational=unmaintained)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 native-host feature-selected cargo tree graphs."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_workspace_crate",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; component is not present in any of the 5 build contexts.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "RUSTSEC-2026-0192",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:cargo/ttf-parser@0.25.1",
+      "scanner_detected_version": "0.25.1",
+      "actual_component": "pkg:cargo/ttf-parser@0.25.1",
+      "actual_version": "0.25.1",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "advisory_kind": "informational_unmaintained_notice",
+      "confidence": "high",
+      "reason": "Upstream RustSec informational `unmaintained` maintenance notice (no CVE, no CVSS, no known security vulnerability). Present in v7 context(s): wsl2_linux_x64_runtime (scope=runtime). Retained explicitly under investigation for lifecycle governance.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2026-0192.json",
+          "finding": "OSV RUSTSEC-2026-0192: `ttf-parser` is unmaintained (database_specific.informational='unmaintained', cvss=null)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Present in v7 contexts: ['wsl2_linux_x64_runtime']"
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "wsl2_linux_x64_runtime:owned_ttf_parser@0.25.1"
+        ],
+        "call_sites": [],
+        "scope": "runtime",
+        "transitive_blockers": [
+          "Upstream Slint v1.19.1 dependency graph"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "Track upstream Slint crate replacements in future Slint minor releases (no active security flaw to patch).",
+      "ai_exchange": null
+    },
+    {
+      "cve": "RUSTSEC-2024-0449",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:cargo/unsafe-libyaml@0.2.11",
+      "scanner_detected_version": "0.2.11",
+      "actual_component": "pkg:cargo/unsafe-libyaml@0.2.11",
+      "actual_version": "0.2.11",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Informational RustSec `unmaintained` notice (no CVE / no vulnerability exploit). Furthermore, native-host feature-selected `cargo tree --locked` across all 5 v7 build contexts confirms `unsafe-libyaml` is absent from every delivered runtime and host compiler candidate graph.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2024-0449.json",
+          "finding": "OSV RUSTSEC-2024-0449: unsafe-libyaml is unmaintained (informational=unmaintained)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 native-host feature-selected cargo tree graphs."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_workspace_crate",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; component is not present in any of the 5 build contexts.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "RUSTSEC-2026-0592",
+      "aliases": [
+        "GHSA-hrj5-67jp-wqp9"
+      ],
+      "component_reported_by_scanner": "pkg:cargo/url@2.5.8",
+      "scanner_detected_version": "2.5.8",
+      "actual_component": "pkg:cargo/url@2.5.8",
+      "actual_version": "2.5.8",
+      "classification": "NOT_AFFECTED_UNREACHABLE_CODE",
+      "confidence": "high",
+      "reason": "RUSTSEC-2026-0592 / GHSA-hrj5-67jp-wqp9 is a stack overflow DoS in `url::Url::origin()` on deeply nested `blob:` URLs (fixed in url 2.5.9). Although url@2.5.8 is in all 5 v7 build contexts (via i-slint-compiler and, on desktop, webbrowser@1.2.7), a recorded textual ripgrep search (`url-origin-reachability-v2.log`, OUTER_EXIT=0) over the fetched Slint source checkout and local webbrowser-1.2.7 directory found 0 matches for `url::Url::origin()` or `url::quirks::origin()` (the 4 `.origin(` hits in slint-src are BoundingBox::origin in figma_import and an image.rs doc comment; textual search over those directories, not a full call-graph proof), and this offline coffee machine kiosk accepts zero external URLs.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2026-0592.json",
+          "finding": "OSV RUSTSEC-2026-0592: Stack overflow in Url::origin() on nested blob: URLs; fixed in 2.5.9."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Present in all 5 v7 contexts: ['windows_x64_runtime', 'wsl2_linux_x64_runtime', 'arm64_linuxkms_runtime', 'build_tool_slint_compiler_windows', 'build_tool_slint_compiler_linux']"
+        },
+        {
+          "type": "source_analysis",
+          "path": "gate3-evidence\\mythos-audit\\url-origin-reachability-v2.log",
+          "finding": "rg over full slint-src & webbrowser-1.2.7 (OUTER_EXIT=0): 0 calls to url::Url::origin() or url::quirks::origin()."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "windows_x64_runtime:i-slint-compiler@1.19.1",
+          "windows_x64_runtime:webbrowser@1.2.7",
+          "wsl2_linux_x64_runtime:i-slint-compiler@1.19.1",
+          "wsl2_linux_x64_runtime:webbrowser@1.2.7",
+          "arm64_linuxkms_runtime:i-slint-compiler@1.19.1",
+          "build_tool_slint_compiler_windows:i-slint-compiler@1.19.1",
+          "build_tool_slint_compiler_linux:i-slint-compiler@1.19.1"
+        ],
+        "call_sites": [],
+        "scope": "runtime_and_build_tool",
+        "transitive_blockers": [
+          "Pinned inside upstream Slint v1.19.1 Cargo.lock (SHA-256 FAFBB45C...)"
+        ]
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "vulnerable_code_not_in_execute_path",
+      "fix": {
+        "strategy": "upgrade",
+        "target_version": "2.5.9 (proposed future upstream Slint bump; NOT performed in this POC)",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No runtime exposure in this offline kiosk; track upstream Slint release bumping url to >=2.5.9 as defense-in-depth.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "RUSTSEC-2026-0371",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:cargo/zbus_names@4.3.5",
+      "scanner_detected_version": "4.3.5",
+      "actual_component": "pkg:cargo/zbus_names@4.3.5",
+      "actual_version": "4.3.5",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "advisory_kind": "informational_unmaintained_notice",
+      "confidence": "high",
+      "reason": "Upstream RustSec informational `unmaintained` maintenance notice (no CVE, no CVSS, no known security vulnerability). Present in v7 context(s): wsl2_linux_x64_runtime (scope=runtime). Retained explicitly under investigation for lifecycle governance.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2026-0371.json",
+          "finding": "OSV RUSTSEC-2026-0371: `zbus_names` is unmaintained (database_specific.informational='unmaintained', cvss=null)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Present in v7 contexts: ['wsl2_linux_x64_runtime']"
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "wsl2_linux_x64_runtime:atspi-common@0.13.0",
+          "wsl2_linux_x64_runtime:zbus@5.19.0",
+          "wsl2_linux_x64_runtime:zbus_macros@5.19.0"
+        ],
+        "call_sites": [],
+        "scope": "runtime",
+        "transitive_blockers": [
+          "Upstream Slint v1.19.1 dependency graph"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "Track upstream Slint crate replacements in future Slint minor releases (no active security flaw to patch).",
+      "ai_exchange": null
+    },
+    {
+      "cve": "RUSTSEC-2026-0370",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:cargo/zvariant@5.15.1",
+      "scanner_detected_version": "5.15.1",
+      "actual_component": "pkg:cargo/zvariant@5.15.1",
+      "actual_version": "5.15.1",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "advisory_kind": "informational_unmaintained_notice",
+      "confidence": "high",
+      "reason": "Upstream RustSec informational `unmaintained` maintenance notice (no CVE, no CVSS, no known security vulnerability). Present in v7 context(s): wsl2_linux_x64_runtime (scope=runtime). Retained explicitly under investigation for lifecycle governance.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2026-0370.json",
+          "finding": "OSV RUSTSEC-2026-0370: `zvariant` is unmaintained (database_specific.informational='unmaintained', cvss=null)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Present in v7 contexts: ['wsl2_linux_x64_runtime']"
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "wsl2_linux_x64_runtime:accesskit_atspi_common@0.21.1",
+          "wsl2_linux_x64_runtime:atspi-common@0.13.0",
+          "wsl2_linux_x64_runtime:zbus-lockstep-macros@0.5.2"
+        ],
+        "call_sites": [],
+        "scope": "runtime",
+        "transitive_blockers": [
+          "Upstream Slint v1.19.1 dependency graph"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "Track upstream Slint crate replacements in future Slint minor releases (no active security flaw to patch).",
+      "ai_exchange": null
+    },
+    {
+      "cve": "RUSTSEC-2026-0372",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:cargo/zvariant_derive@5.15.1",
+      "scanner_detected_version": "5.15.1",
+      "actual_component": "pkg:cargo/zvariant_derive@5.15.1",
+      "actual_version": "5.15.1",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "advisory_kind": "informational_unmaintained_notice",
+      "confidence": "high",
+      "reason": "Upstream RustSec informational `unmaintained` maintenance notice (no CVE, no CVSS, no known security vulnerability). Present in v7 context(s): wsl2_linux_x64_runtime (scope=build). Retained explicitly under investigation for lifecycle governance.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\RUSTSEC-2026-0372.json",
+          "finding": "OSV RUSTSEC-2026-0372: `zvariant_derive` is unmaintained (database_specific.informational='unmaintained', cvss=null)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Present in v7 contexts: ['wsl2_linux_x64_runtime']"
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "wsl2_linux_x64_runtime:zvariant@5.15.1"
+        ],
+        "call_sites": [],
+        "scope": "build",
+        "transitive_blockers": [
+          "Upstream Slint v1.19.1 dependency graph"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "Track upstream Slint crate replacements in future Slint minor releases (no active security flaw to patch).",
+      "ai_exchange": null
+    },
+    {
+      "cve": "SBOMATOR-ORPHAN-NVD-TIFF-50 (CVE-2015-8668 .. CVE-2012-5581)",
+      "aliases": [
+        "CVE-2015-8668",
+        "CVE-2013-1960",
+        "CVE-2013-1961",
+        "CVE-2016-6223",
+        "CVE-2016-3621",
+        "CVE-2016-5314",
+        "CVE-2017-9935",
+        "CVE-2018-5360",
+        "CVE-2019-17546",
+        "CVE-2006-3463",
+        "CVE-2016-3632",
+        "CVE-2016-3945",
+        "CVE-2016-3990",
+        "CVE-2016-3991",
+        "CVE-2016-9453",
+        "CVE-2020-35523",
+        "CVE-2020-35524",
+        "CVE-2026-4775",
+        "CVE-2022-0908",
+        "CVE-2006-2193",
+        "CVE-2006-2656",
+        "CVE-2006-3459",
+        "CVE-2006-3460",
+        "CVE-2006-3461",
+        "CVE-2006-3462",
+        "CVE-2006-3464",
+        "CVE-2006-3465",
+        "CVE-2012-2088",
+        "CVE-2016-3620",
+        "CVE-2016-3623",
+        "CVE-2016-3624",
+        "CVE-2016-3631",
+        "CVE-2016-3633",
+        "CVE-2016-3634",
+        "CVE-2016-3658",
+        "CVE-2016-5323",
+        "CVE-2023-52355",
+        "CVE-2023-52356",
+        "CVE-2015-8870",
+        "CVE-2025-61144",
+        "CVE-2008-2327",
+        "CVE-2009-5022",
+        "CVE-2010-2065",
+        "CVE-2010-2067",
+        "CVE-2011-1167",
+        "CVE-2012-2113",
+        "CVE-2012-3401",
+        "CVE-2012-4447",
+        "CVE-2012-4564",
+        "CVE-2012-5581"
+      ],
+      "component_reported_by_scanner": "pkg:cargo/tiff@0.11.3 (SBOMator delivered-project orphaned NVD match)",
+      "scanner_detected_version": "0.11.3",
+      "actual_component": "pkg:cargo/tiff@0.11.3 (pure-Rust image-rs/image-tiff crate; NOT C libtiff)",
+      "actual_version": "0.11.3",
+      "classification": "FALSE_POSITIVE_WRONG_COMPONENT",
+      "confidence": "high",
+      "reason": "SBOMator's delivered-project scan matched 50 historical C libtiff CVEs (e.g., CVE-2013-1960 tiff2pdf, CVE-2015-8668 bmp2tiff, CVE-2016-6223 tif_read.c) against the pure-Rust `tiff` crate (`image-rs/image-tiff` v0.11.3) via generic name matching in Local NVD Database (Simple), then dropped all 978 Cargo crates leaving these 50 records in `esl:orphaned_vulnerabilities`. C libtiff is absent from all delivered builds (verified via Windows deploy closure, WSL2 ldd, and ARM64 bundle verify log).",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\sbomator-delivered-orphaned-61.json",
+          "finding": "All 50 Local NVD matches describe C libtiff source files/tools (tif_packbits.c, tiff2pdf, bmp2tiff)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "C libtiff is absent from Windows, WSL2, and ARM64 delivered binary closures; pkg:cargo/tiff@0.11.3 is pure-Rust image-tiff."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "image@0.25.10->tiff@0.11.3 (pure-Rust crate)"
+        ],
+        "call_sites": [],
+        "scope": "runtime",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No patch needed; document as wrong-component CPE/name false positive in VEX.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-3g3m-2fjr-6pw4",
+      "aliases": [],
+      "component_reported_by_scanner": "npm/glob@13.0.6 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "13.0.6",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `glob@13.0.6` (npm) solely at upstream-only path(s) ['\\\\pnpm-lock.yaml'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\pnpm-lock.yaml']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-5xjx-3w67-w9x9",
+      "aliases": [],
+      "component_reported_by_scanner": "github-action/pypa/gh-action-pypi-publish@release/v1 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "release/v1",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `pypa/gh-action-pypi-publish@release/v1` (github-action) solely at upstream-only path(s) ['\\\\.github\\\\workflows\\\\upload_pypi.yaml', '\\\\.github\\\\workflows\\\\upload_pypi_briefcase.yaml'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\.github\\\\workflows\\\\upload_pypi.yaml', '\\\\.github\\\\workflows\\\\upload_pypi_briefcase.yaml']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-8hxf-qr8p-62x4",
+      "aliases": [],
+      "component_reported_by_scanner": "rust-crate/zip@2.6.1 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "2.6.1",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `zip@2.6.1` (rust-crate) solely at upstream-only path(s) ['\\\\tests\\\\Cargo.lock'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\tests\\\\Cargo.lock']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-8q5r-mmjf-575q",
+      "aliases": [],
+      "component_reported_by_scanner": "github-action/anthropics/claude-code-action@v1 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "v1",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `anthropics/claude-code-action@v1` (github-action) solely at upstream-only path(s) ['\\\\.github\\\\workflows\\\\claude.yaml', '\\\\.github\\\\workflows\\\\notify_ci_failure.yaml'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\.github\\\\workflows\\\\claude.yaml', '\\\\.github\\\\workflows\\\\notify_ci_failure.yaml']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-g3hv-75wg-m249",
+      "aliases": [],
+      "component_reported_by_scanner": "npm/minimatch@10.2.6 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "10.2.6",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `minimatch@10.2.6` (npm) solely at upstream-only path(s) ['\\\\pnpm-lock.yaml'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\pnpm-lock.yaml']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-m665-v7pm-7grj",
+      "aliases": [],
+      "component_reported_by_scanner": "rust-crate/zip@2.6.1 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "2.6.1",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `zip@2.6.1` (rust-crate) solely at upstream-only path(s) ['\\\\tests\\\\Cargo.lock'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\tests\\\\Cargo.lock']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-mh32-jxcr-mh9f",
+      "aliases": [],
+      "component_reported_by_scanner": "npm/astro@7.4.4 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "7.4.4",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `astro@7.4.4` (npm) solely at upstream-only path(s) ['\\\\pnpm-lock.yaml'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\pnpm-lock.yaml']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-mrwp-f3q8-3g9p",
+      "aliases": [],
+      "component_reported_by_scanner": "npm/follow-redirects@1.16.1 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "1.16.1",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `follow-redirects@1.16.1` (npm) solely at upstream-only path(s) ['\\\\pnpm-lock.yaml'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\pnpm-lock.yaml']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-q7v9-x93c-xqv3",
+      "aliases": [],
+      "component_reported_by_scanner": "rust-crate/zip@2.6.1 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "2.6.1",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `zip@2.6.1` (rust-crate) solely at upstream-only path(s) ['\\\\tests\\\\Cargo.lock'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\tests\\\\Cargo.lock']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-r3h5-4585-7x3w",
+      "aliases": [],
+      "component_reported_by_scanner": "npm/astro@7.4.4 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "7.4.4",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `astro@7.4.4` (npm) solely at upstream-only path(s) ['\\\\pnpm-lock.yaml'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\pnpm-lock.yaml']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "GHSA-vxmw-7h4f-hqxh",
+      "aliases": [],
+      "component_reported_by_scanner": "github-action/pypa/gh-action-pypi-publish@release/v1 (Grype on Slint FetchContent source dir)",
+      "scanner_detected_version": "release/v1",
+      "actual_component": "Not present in delivered build",
+      "actual_version": "",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Grype scanned the full upstream Slint FetchContent source checkout and matched `pypa/gh-action-pypi-publish@release/v1` (github-action) solely at upstream-only path(s) ['\\\\.github\\\\workflows\\\\upload_pypi.yaml', '\\\\.github\\\\workflows\\\\upload_pypi_briefcase.yaml'] (upstream test lockfile, pnpm docs site, or upstream GitHub Actions workflow). Verified absent from all 5 v7 native-host cargo tree graphs and all 3 delivered target bundles.",
+      "evidence": [
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\mythos-audit\\grype-slint-dir.json",
+          "finding": "Matched solely in upstream Slint repo file(s): ['\\\\.github\\\\workflows\\\\upload_pypi.yaml', '\\\\.github\\\\workflows\\\\upload_pypi_briefcase.yaml']"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\companion-provenance-manifest-v7b.json",
+          "finding": "Absent from all 5 v7 target graphs and delivered bundles."
+        }
+      ],
+      "impact": {
+        "introducers": [],
+        "call_sites": [],
+        "scope": "unused_upstream_checkout",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; upstream docs/tests/workflows are never built or shipped.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN-CVE-2021-4214",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:deb/debian/libpng1.6@1.6.39-2+deb12u6?distro=debian-12",
+      "scanner_detected_version": "1.6.39-2+deb12u6",
+      "actual_component": "Only shared library bundled from Debian source `libpng1.6@1.6.39-2+deb12u6` (ARM64 QEMU bundle)",
+      "actual_version": "1.6.39-2+deb12u6",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Affects `pngimage.c` CLI utility (`pngimage`), which is NOT present in `qemu-arm64-bundle-v4` (only shared library `libpng16.so.16` is bundled).",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-details.json",
+          "finding": "Advisory text: A heap overflow flaw was found in libpngs' pngimage.c program. This flaw allows an attacker with local network access to pass a specially crafted PNG file to the pngimage utility, causing an application to crash, leading to a denial of serv"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Verified bundle inventory contains only libpng16.so.16 / libgbm.so.1 (zero pngimage/pnm2png binaries, zero libGL/libGLX/X11 libraries)."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; affected CLI utility or X11/GLX library is not bundled.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN-CVE-2023-45913",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:deb/debian/mesa@22.3.6-1+deb12u2?distro=debian-12",
+      "scanner_detected_version": "22.3.6-1+deb12u2",
+      "actual_component": "Only shared library bundled from Debian source `mesa@22.3.6-1+deb12u2` (ARM64 QEMU bundle)",
+      "actual_version": "22.3.6-1+deb12u2",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Affects X11/GLX function `dri2GetGlxDrawableFromXDrawableId()` (GLX/DRI3 client library); `qemu-arm64-bundle-v4` ships ONLY `libgbm.so.1` with zero X11/GLX libraries and runs `SLINT_BACKEND=linuxkms-software`.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-details.json",
+          "finding": "Advisory text: Mesa v23.0.4 was discovered to contain a NULL pointer dereference via the function dri2GetGlxDrawableFromXDrawableId(). This vulnerability is triggered when the X11 server sends an DRI2_BufferSwapComplete event unexpectedly when the applica"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Verified bundle inventory contains only libpng16.so.16 / libgbm.so.1 (zero pngimage/pnm2png binaries, zero libGL/libGLX/X11 libraries)."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; affected CLI utility or X11/GLX library is not bundled.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN-CVE-2023-45919",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:deb/debian/mesa@22.3.6-1+deb12u2?distro=debian-12",
+      "scanner_detected_version": "22.3.6-1+deb12u2",
+      "actual_component": "Only shared library bundled from Debian source `mesa@22.3.6-1+deb12u2` (ARM64 QEMU bundle)",
+      "actual_version": "22.3.6-1+deb12u2",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Affects X11/GLX function `glXQueryServerString()` (disputed upstream); zero X11/GLX libraries are bundled in `qemu-arm64-bundle-v4` (only `libgbm.so.1`).",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-details.json",
+          "finding": "Advisory text: Mesa 23.0.4 was discovered to contain a buffer over-read in glXQueryServerString(). NOTE: this is disputed because there are no common situations in which users require uninterrupted operation with an attacker-controller server."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Verified bundle inventory contains only libpng16.so.16 / libgbm.so.1 (zero pngimage/pnm2png binaries, zero libGL/libGLX/X11 libraries)."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; affected CLI utility or X11/GLX library is not bundled.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN-CVE-2023-45922",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:deb/debian/mesa@22.3.6-1+deb12u2?distro=debian-12",
+      "scanner_detected_version": "22.3.6-1+deb12u2",
+      "actual_component": "Only shared library bundled from Debian source `mesa@22.3.6-1+deb12u2` (ARM64 QEMU bundle)",
+      "actual_version": "22.3.6-1+deb12u2",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Affects X11/GLX `glx_pbuffer.c` / `__glXGetDrawableAttribute()` (disputed upstream); zero X11/GLX libraries are bundled in `qemu-arm64-bundle-v4` (only `libgbm.so.1`).",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-details.json",
+          "finding": "Advisory text: glx_pbuffer.c in Mesa 23.0.4 was discovered to contain a segmentation violation when calling __glXGetDrawableAttribute(). NOTE: this is disputed because there are no common situations in which users require uninterrupted operation with an a"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Verified bundle inventory contains only libpng16.so.16 / libgbm.so.1 (zero pngimage/pnm2png binaries, zero libGL/libGLX/X11 libraries)."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; affected CLI utility or X11/GLX library is not bundled.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN-CVE-2023-45931",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:deb/debian/mesa@22.3.6-1+deb12u2?distro=debian-12",
+      "scanner_detected_version": "22.3.6-1+deb12u2",
+      "actual_component": "Only shared library bundled from Debian source `mesa@22.3.6-1+deb12u2` (ARM64 QEMU bundle)",
+      "actual_version": "22.3.6-1+deb12u2",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Affects X11/GLX `check_xshm()` (disputed upstream); zero X11/GLX libraries are bundled in `qemu-arm64-bundle-v4` (only `libgbm.so.1`).",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-details.json",
+          "finding": "Advisory text: Mesa 23.0.4 was discovered to contain a NULL pointer dereference in check_xshm() for the has_error state. NOTE: this is disputed because there is no scenario in which the vulnerability was demonstrated."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Verified bundle inventory contains only libpng16.so.16 / libgbm.so.1 (zero pngimage/pnm2png binaries, zero libGL/libGLX/X11 libraries)."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; affected CLI utility or X11/GLX library is not bundled.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN-CVE-2025-28162",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:deb/debian/libpng1.6@1.6.39-2+deb12u6?distro=debian-12",
+      "scanner_detected_version": "1.6.39-2+deb12u6",
+      "actual_component": "Only shared library bundled from Debian source `libpng1.6@1.6.39-2+deb12u6` (ARM64 QEMU bundle)",
+      "actual_version": "1.6.39-2+deb12u6",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Affects `pngimage` CLI utility in libpng 1.6.43-1.6.46; neither the `pngimage` binary nor versions 1.6.43-1.6.46 are present in `qemu-arm64-bundle-v4`.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-details.json",
+          "finding": "Advisory text: Buffer Overflow vulnerability in libpng 1.6.43-1.6.46 allows a local attacker to cause a denial of service via the pngimage with AddressSanitizer (ASan), the program leaks memory in various locations, eventually leading to high memory usage"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Verified bundle inventory contains only libpng16.so.16 / libgbm.so.1 (zero pngimage/pnm2png binaries, zero libGL/libGLX/X11 libraries)."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; affected CLI utility or X11/GLX library is not bundled.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN-CVE-2026-3713",
+      "aliases": [],
+      "component_reported_by_scanner": "pkg:deb/debian/libpng1.6@1.6.39-2+deb12u6?distro=debian-12",
+      "scanner_detected_version": "1.6.39-2+deb12u6",
+      "actual_component": "Only shared library bundled from Debian source `libpng1.6@1.6.39-2+deb12u6` (ARM64 QEMU bundle)",
+      "actual_version": "1.6.39-2+deb12u6",
+      "classification": "NOT_AFFECTED_NOT_INCLUDED_IN_BUILD",
+      "confidence": "high",
+      "reason": "Affects `do_pnm2png` in `contrib/pngminus/pnm2png.c` CLI utility (`pnm2png`), which is NOT present in `qemu-arm64-bundle-v4`.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-details.json",
+          "finding": "Advisory text: A flaw has been found in pnggroup libpng up to 1.6.55. Affected by this vulnerability is the function do_pnm2png of the file contrib/pngminus/pnm2png.c of the component pnm2png. This manipulation of the argument width/height causes heap-bas"
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Verified bundle inventory contains only libpng16.so.16 / libgbm.so.1 (zero pngimage/pnm2png binaries, zero libGL/libGLX/X11 libraries)."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": []
+      },
+      "vex_status": "not_affected",
+      "vex_justification": "component_not_present",
+      "fix": {
+        "strategy": "none",
+        "target_version": "",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "No action required; affected CLI utility or X11/GLX library is not bundled.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN12-EXPAT-12 (DEBIAN-CVE-2023-52426..DEBIAN-CVE-2026-41080)",
+      "aliases": [
+        "DEBIAN-CVE-2023-52426",
+        "DEBIAN-CVE-2025-66382",
+        "DEBIAN-CVE-2026-113351",
+        "DEBIAN-CVE-2026-115506",
+        "DEBIAN-CVE-2026-117610",
+        "DEBIAN-CVE-2026-118370",
+        "DEBIAN-CVE-2026-124317",
+        "DEBIAN-CVE-2026-128241",
+        "DEBIAN-CVE-2026-134703",
+        "DEBIAN-CVE-2026-137951",
+        "DEBIAN-CVE-2026-137992",
+        "DEBIAN-CVE-2026-41080"
+      ],
+      "component_reported_by_scanner": "pkg:deb/debian/expat@2.5.0-1+deb12u5?distro=debian-12",
+      "scanner_detected_version": "2.5.0-1+deb12u5",
+      "actual_component": "pkg:deb/debian/expat@2.5.0-1+deb12u5 (ARM64 QEMU bundle only)",
+      "actual_version": "2.5.0-1+deb12u5",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "confidence": "medium",
+      "reason": "12 OSV Debian:12 tracker entries matched `expat@2.5.0-1+deb12u5` with 0 fixed-version events recorded in OSV Debian:12 as of 2026-11-28 (this reflects OSV Debian:12 records, not a claim that no newer Debian repository candidate exists). Retained conservatively as `under_investigation` pending per-CVE symbol triage or production rebase onto Debian 13 Trixie / Yocto LTS.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-batch-v2.json",
+          "finding": "Normalized query `expat@2.5.0-1+deb12u5` returned 12 remaining unexempted Debian:12 OSV entries (full details in osv-arm64-debian12-details.json)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Bundled Debian 12 arm64 library provenance verified via dpkg-query."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": [
+          "Debian 12 Bookworm upstream maintenance branch"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "upgrade",
+        "target_version": "Debian 13 (Trixie) / Yocto LTS for production (NOT performed in this POC)",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "For production embedded Linux devices, rebase the cross-compilation sysroot onto Debian 13 Trixie or a supported Yocto LTS release.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN12-FREETYPE-1 (DEBIAN-CVE-2026-95512..DEBIAN-CVE-2026-95512)",
+      "aliases": [
+        "DEBIAN-CVE-2026-95512"
+      ],
+      "component_reported_by_scanner": "pkg:deb/debian/freetype@2.12.1+dfsg-5+deb12u4?distro=debian-12",
+      "scanner_detected_version": "2.12.1+dfsg-5+deb12u4",
+      "actual_component": "pkg:deb/debian/freetype@2.12.1+dfsg-5+deb12u4 (ARM64 QEMU bundle only)",
+      "actual_version": "2.12.1+dfsg-5+deb12u4",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "confidence": "medium",
+      "reason": "1 OSV Debian:12 tracker entries matched `freetype@2.12.1+dfsg-5+deb12u4` with 0 fixed-version events recorded in OSV Debian:12 as of 2026-11-28 (this reflects OSV Debian:12 records, not a claim that no newer Debian repository candidate exists). Retained conservatively as `under_investigation` pending per-CVE symbol triage or production rebase onto Debian 13 Trixie / Yocto LTS.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-batch-v2.json",
+          "finding": "Normalized query `freetype@2.12.1+dfsg-5+deb12u4` returned 1 remaining unexempted Debian:12 OSV entries (full details in osv-arm64-debian12-details.json)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Bundled Debian 12 arm64 library provenance verified via dpkg-query."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": [
+          "Debian 12 Bookworm upstream maintenance branch"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "upgrade",
+        "target_version": "Debian 13 (Trixie) / Yocto LTS for production (NOT performed in this POC)",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "For production embedded Linux devices, rebase the cross-compilation sysroot onto Debian 13 Trixie or a supported Yocto LTS release.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN12-GLIB2.0-11 (DEBIAN-CVE-2012-0039..DEBIAN-CVE-2026-86469)",
+      "aliases": [
+        "DEBIAN-CVE-2012-0039",
+        "DEBIAN-CVE-2026-15588",
+        "DEBIAN-CVE-2026-16118",
+        "DEBIAN-CVE-2026-58010",
+        "DEBIAN-CVE-2026-58011",
+        "DEBIAN-CVE-2026-58012",
+        "DEBIAN-CVE-2026-58013",
+        "DEBIAN-CVE-2026-58014",
+        "DEBIAN-CVE-2026-58015",
+        "DEBIAN-CVE-2026-58016",
+        "DEBIAN-CVE-2026-86469"
+      ],
+      "component_reported_by_scanner": "pkg:deb/debian/glib2.0@2.74.6-2+deb12u9?distro=debian-12",
+      "scanner_detected_version": "2.74.6-2+deb12u9",
+      "actual_component": "pkg:deb/debian/glib2.0@2.74.6-2+deb12u9 (ARM64 QEMU bundle only)",
+      "actual_version": "2.74.6-2+deb12u9",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "confidence": "medium",
+      "reason": "11 OSV Debian:12 tracker entries matched `glib2.0@2.74.6-2+deb12u9` with 0 fixed-version events recorded in OSV Debian:12 as of 2026-11-28 (this reflects OSV Debian:12 records, not a claim that no newer Debian repository candidate exists). Retained conservatively as `under_investigation` pending per-CVE symbol triage or production rebase onto Debian 13 Trixie / Yocto LTS.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-batch-v2.json",
+          "finding": "Normalized query `glib2.0@2.74.6-2+deb12u9` returned 11 remaining unexempted Debian:12 OSV entries (full details in osv-arm64-debian12-details.json)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Bundled Debian 12 arm64 library provenance verified via dpkg-query."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": [
+          "Debian 12 Bookworm upstream maintenance branch"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "upgrade",
+        "target_version": "Debian 13 (Trixie) / Yocto LTS for production (NOT performed in this POC)",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "For production embedded Linux devices, rebase the cross-compilation sysroot onto Debian 13 Trixie or a supported Yocto LTS release.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN12-LIBPNG1.6-1 (DEBIAN-CVE-2025-28164..DEBIAN-CVE-2025-28164)",
+      "aliases": [
+        "DEBIAN-CVE-2025-28164"
+      ],
+      "component_reported_by_scanner": "pkg:deb/debian/libpng1.6@1.6.39-2+deb12u6?distro=debian-12",
+      "scanner_detected_version": "1.6.39-2+deb12u6",
+      "actual_component": "pkg:deb/debian/libpng1.6@1.6.39-2+deb12u6 (ARM64 QEMU bundle only)",
+      "actual_version": "1.6.39-2+deb12u6",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "confidence": "medium",
+      "reason": "1 OSV Debian:12 tracker entries matched `libpng1.6@1.6.39-2+deb12u6` with 0 fixed-version events recorded in OSV Debian:12 as of 2026-11-28 (this reflects OSV Debian:12 records, not a claim that no newer Debian repository candidate exists). Retained conservatively as `under_investigation` pending per-CVE symbol triage or production rebase onto Debian 13 Trixie / Yocto LTS.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-batch-v2.json",
+          "finding": "Normalized query `libpng1.6@1.6.39-2+deb12u6` returned 1 remaining unexempted Debian:12 OSV entries (full details in osv-arm64-debian12-details.json)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Bundled Debian 12 arm64 library provenance verified via dpkg-query."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": [
+          "Debian 12 Bookworm upstream maintenance branch"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "upgrade",
+        "target_version": "Debian 13 (Trixie) / Yocto LTS for production (NOT performed in this POC)",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "For production embedded Linux devices, rebase the cross-compilation sysroot onto Debian 13 Trixie or a supported Yocto LTS release.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN12-SYSTEMD-6 (DEBIAN-CVE-2013-4392..DEBIAN-CVE-2026-16742)",
+      "aliases": [
+        "DEBIAN-CVE-2013-4392",
+        "DEBIAN-CVE-2023-31437",
+        "DEBIAN-CVE-2023-31438",
+        "DEBIAN-CVE-2023-31439",
+        "DEBIAN-CVE-2026-15059",
+        "DEBIAN-CVE-2026-16742"
+      ],
+      "component_reported_by_scanner": "pkg:deb/debian/systemd@252.39-1~deb12u2?distro=debian-12",
+      "scanner_detected_version": "252.39-1~deb12u2",
+      "actual_component": "pkg:deb/debian/systemd@252.39-1~deb12u2 (ARM64 QEMU bundle only)",
+      "actual_version": "252.39-1~deb12u2",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "confidence": "medium",
+      "reason": "6 OSV Debian:12 tracker entries matched `systemd@252.39-1~deb12u2` with 0 fixed-version events recorded in OSV Debian:12 as of 2026-11-28 (this reflects OSV Debian:12 records, not a claim that no newer Debian repository candidate exists). Retained conservatively as `under_investigation` pending per-CVE symbol triage or production rebase onto Debian 13 Trixie / Yocto LTS.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-batch-v2.json",
+          "finding": "Normalized query `systemd@252.39-1~deb12u2` returned 6 remaining unexempted Debian:12 OSV entries (full details in osv-arm64-debian12-details.json)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Bundled Debian 12 arm64 library provenance verified via dpkg-query."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": [
+          "Debian 12 Bookworm upstream maintenance branch"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "upgrade",
+        "target_version": "Debian 13 (Trixie) / Yocto LTS for production (NOT performed in this POC)",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "For production embedded Linux devices, rebase the cross-compilation sysroot onto Debian 13 Trixie or a supported Yocto LTS release.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "DEBIAN12-ZLIB-3 (DEBIAN-CVE-2023-45853..DEBIAN-CVE-2026-85091)",
+      "aliases": [
+        "DEBIAN-CVE-2023-45853",
+        "DEBIAN-CVE-2026-27171",
+        "DEBIAN-CVE-2026-85091"
+      ],
+      "component_reported_by_scanner": "pkg:deb/debian/zlib@1:1.2.13.dfsg-1?distro=debian-12",
+      "scanner_detected_version": "1:1.2.13.dfsg-1",
+      "actual_component": "pkg:deb/debian/zlib@1:1.2.13.dfsg-1 (ARM64 QEMU bundle only)",
+      "actual_version": "1:1.2.13.dfsg-1",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "confidence": "medium",
+      "reason": "3 OSV Debian:12 tracker entries matched `zlib@1:1.2.13.dfsg-1` with 0 fixed-version events recorded in OSV Debian:12 as of 2026-11-28 (this reflects OSV Debian:12 records, not a claim that no newer Debian repository candidate exists). Retained conservatively as `under_investigation` pending per-CVE symbol triage or production rebase onto Debian 13 Trixie / Yocto LTS.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-arm64-debian12-batch-v2.json",
+          "finding": "Normalized query `zlib@1:1.2.13.dfsg-1` returned 3 remaining unexempted Debian:12 OSV entries (full details in osv-arm64-debian12-details.json)."
+        },
+        {
+          "type": "sbom",
+          "path": "gate3-evidence\\qemu-arm64-bundle-v4-verify.log",
+          "finding": "Bundled Debian 12 arm64 library provenance verified via dpkg-query."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "qemu-arm64-bundle-v4/lib/"
+        ],
+        "call_sites": [],
+        "scope": "runtime_arm64_bundle_only",
+        "transitive_blockers": [
+          "Debian 12 Bookworm upstream maintenance branch"
+        ]
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "upgrade",
+        "target_version": "Debian 13 (Trixie) / Yocto LTS for production (NOT performed in this POC)",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "For production embedded Linux devices, rebase the cross-compilation sysroot onto Debian 13 Trixie or a supported Yocto LTS release.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "UBUNTU2404-HOST-EXPAT-1 (UBUNTU-CVE-2025-66382..UBUNTU-CVE-2025-66382)",
+      "aliases": [
+        "UBUNTU-CVE-2025-66382"
+      ],
+      "component_reported_by_scanner": "pkg:deb/ubuntu/expat@2.6.1-2ubuntu0.7?distro=ubuntu-24.04",
+      "scanner_detected_version": "2.6.1-2ubuntu0.7",
+      "actual_component": "Host-provided WSL2 Ubuntu 24.04 system library (expat@2.6.1-2ubuntu0.7, NOT bundled by app)",
+      "actual_version": "2.6.1-2ubuntu0.7",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "confidence": "medium",
+      "reason": "Host OS library dynamically loaded from Ubuntu 24.04 LTS (/usr/lib/x86_64-linux-gnu); not redistributed by qt-to-slint-demo. 1 OSV Ubuntu:24.04:LTS entries remain host OS patch responsibility.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-wsl2-ubuntu2404-batch.json",
+          "finding": "1 Ubuntu:24.04:LTS OSV entries for expat 2.6.1-2ubuntu0.7."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "WSL2 host Ubuntu 24.04 OS"
+        ],
+        "call_sites": [],
+        "scope": "host_os_runtime",
+        "transitive_blockers": []
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "upgrade",
+        "target_version": "Host `apt update && apt upgrade` (NOT performed in this POC)",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "Keep WSL2/Linux host OS packages patched via Ubuntu security updates.",
+      "ai_exchange": null
+    },
+    {
+      "cve": "UBUNTU2404-HOST-GLIBC-7 (UBUNTU-CVE-2016-20013..UBUNTU-CVE-2026-126765)",
+      "aliases": [
+        "UBUNTU-CVE-2016-20013",
+        "UBUNTU-CVE-2026-100290",
+        "UBUNTU-CVE-2026-115819",
+        "UBUNTU-CVE-2026-121757",
+        "UBUNTU-CVE-2026-121758",
+        "UBUNTU-CVE-2026-124024",
+        "UBUNTU-CVE-2026-126765"
+      ],
+      "component_reported_by_scanner": "pkg:deb/ubuntu/glibc@2.39-0ubuntu8.12?distro=ubuntu-24.04",
+      "scanner_detected_version": "2.39-0ubuntu8.12",
+      "actual_component": "Host-provided WSL2 Ubuntu 24.04 system library (glibc@2.39-0ubuntu8.12, NOT bundled by app)",
+      "actual_version": "2.39-0ubuntu8.12",
+      "classification": "NEEDS_MANUAL_REVIEW",
+      "confidence": "medium",
+      "reason": "Host OS library dynamically loaded from Ubuntu 24.04 LTS (/usr/lib/x86_64-linux-gnu); not redistributed by qt-to-slint-demo. 7 OSV Ubuntu:24.04:LTS entries remain host OS patch responsibility.",
+      "evidence": [
+        {
+          "type": "vendor_advisory",
+          "path": "gate3-evidence\\mythos-audit\\raw-advisories\\osv-wsl2-ubuntu2404-batch.json",
+          "finding": "7 Ubuntu:24.04:LTS OSV entries for glibc 2.39-0ubuntu8.12."
+        }
+      ],
+      "impact": {
+        "introducers": [
+          "WSL2 host Ubuntu 24.04 OS"
+        ],
+        "call_sites": [],
+        "scope": "host_os_runtime",
+        "transitive_blockers": []
+      },
+      "vex_status": "under_investigation",
+      "vex_justification": null,
+      "fix": {
+        "strategy": "upgrade",
+        "target_version": "Host `apt update && apt upgrade` (NOT performed in this POC)",
+        "files_changed": [],
+        "patch_files": [],
+        "verification": {
+          "scanner_rerun_result": "not_run",
+          "build_result": "not_run",
+          "tests_result": "not_run"
+        }
+      },
+      "recommended_action": "Keep WSL2/Linux host OS packages patched via Ubuntu security updates.",
+      "ai_exchange": null
+    }
+  ]
+}

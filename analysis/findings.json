@@ -1,0 +1,186 @@
+{
+  "schema": "esl.mythos-security-findings.v2",
+  "generated_utc": "2026-11-28T22:06:15.783175+00:00",
+  "target": "qt-to-slint-demo",
+  "findings": [
+    {
+      "id": "F-01",
+      "title": "ARM64 cross-compiled binary embedded world-writable /tmp build-tree DT_RUNPATH and /tmp/fc-cache fontconfig cache",
+      "verdict": "confirmed",
+      "status": "Fixed",
+      "severity": "High",
+      "cvss_4_0": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N (score 8.5, pre-fix on multi-user LinuxKMS root host)",
+      "cvss_3_1": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H (score 7.8, pre-fix)",
+      "cwe": [
+        "CWE-426",
+        "CWE-427",
+        "CWE-377"
+      ],
+      "mitre_attack": [
+        "T1574.006"
+      ],
+      "confidence": "confirmed",
+      "affected_components": [
+        "gate3-evidence/build_arm64_v4.sh (pre-fix)",
+        "gate3-evidence/qemu-arm64-bundle-v3/slint-coffee (pre-fix)",
+        "gate3-evidence/qemu-arm64-bundle-v3/fontconfig/fonts.conf (pre-fix)",
+        "gate3-evidence/build_arm64_v5.sh (remediated)",
+        "gate3-evidence/qemu-arm64-bundle-v4/slint-coffee (remediated, SHA-256 1661BDE41CDB08AD6206ED05CE2CC6FB5061C7B4A2B8CCE8B2478FD23A14AC9B)"
+      ],
+      "description": "Pre-fix ARM64 bundle v3 linked `slint-coffee` with CMake's default build-tree DT_RUNPATH (`/tmp/build-arm64/_deps/slint-build`) and configured fontconfig `<cachedir>/tmp/fc-cache</cachedir>`. Because LinuxKMS runs as root (`libseat=OFF`), any local unprivileged user able to write `/tmp/build-arm64/_deps/slint-build/libslint_cpp.so` before direct invocation (without LD_LIBRARY_PATH) could hijack shared-library loading as root.",
+      "source_trace": "gate3-evidence/build_arm64_v5.sh lines 28-31 (`-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON`, `-DCMAKE_INSTALL_RPATH=$ORIGIN/lib`, `-DCMAKE_CXX_FLAGS_RELEASE=\"-O3 -DNDEBUG -fstack-protector-strong -D_FORTIFY_SOURCE=2\"`, `-DCMAKE_EXE_LINKER_FLAGS=\"-Wl,-z,relro,-z,now\"`; PIE is enabled by Debian 12 aarch64-linux-gnu-g++ default) and line 62 (`<cachedir>/var/cache/slint-coffee/fontconfig</cachedir>`).",
+      "validation_and_adversarial_reattack": {
+        "hardening_audit_log": "gate3-evidence\\arm64-elf-hardening-audit-v4b.log",
+        "hardening_audit_sha256": "E5BE1E19D5BC291A1A51BBBF78C925C8D7FA60AF7FFA83378465AB11EB550207",
+        "observed_elf_properties": {
+          "slint-coffee": "PIE (DYN), GNU_RELRO, GNU_STACK RW, BIND_NOW, FLAGS_1=NOW PIE, DT_RUNPATH=$ORIGIN/lib, __stack_chk_fail present, /tmp absent",
+          "test_coffee_machine": "PIE (DYN), GNU_RELRO, GNU_STACK RW, BIND_NOW, FLAGS_1=NOW PIE, DT_RUNPATH=$ORIGIN/lib, __stack_chk_fail present, /tmp absent",
+          "libslint_cpp.so": "DYN, GNU_RELRO, GNU_STACK RW, BIND_NOW, FLAGS_1=NOW, no /tmp RUNPATH (no DT_RUNPATH of its own; transitive bundled Debian .so resolution uses launcher LD_LIBRARY_PATH=/opt/slint-coffee/lib)"
+        },
+        "loader_probe_scope_note": "The unset-LD_LIBRARY_PATH probe is strictly a dynamic-linker path-resolution check (exits 127 on missing transitive libxkbcommon.so.0 because libslint_cpp.so has no DT_RUNPATH of its own). The full GUI walkthrough runs with LD_LIBRARY_PATH=/opt/slint-coffee/lib while the /tmp/build-arm64 decoy remains planted.",
+        "full_loader_debug_log": "gate3-evidence\\qemu-arm64-loader-probe-v8-full.log",
+        "full_loader_debug_sha256": "CA654BFBE3C97563A965C5D95A23FEFDE2757FAC0917B6D2A0C536F0EE0745A6",
+        "adversarial_reattack_log": "gate3-evidence\\qemu-arm64-app-run-v8b-pos-hardened.log",
+        "adversarial_reattack_sha256": "407B67CD1CC4794FFA54053CC766F314021A3ADE17FE3FC90F5BB9132C15448E",
+        "negative_controls": [
+          {
+            "predicate": "NO_LDPATH_ORIGIN_RESOLVED",
+            "log": "gate3-evidence\\qemu-arm64-app-run-v7-neg-v3-hijack.log",
+            "sha256": "871A8F0E5A59714330257EDE0ADE5C79B49030DEA49990FBC61C988ED1634939",
+            "result": "Pre-fix v3 bundle searched /tmp/build-arm64 decoy; rejected fail-fast (OUTER_EXIT=1)."
+          },
+          {
+            "predicate": "NO_LDPATH_TMP_NEVER_SEARCHED",
+            "log": "gate3-evidence\\qemu-arm64-app-run-v8-neg-loader-tmp.log",
+            "sha256": "F4457B8F45580E61F183AEBE2C4326A4865DC767C8BD34020F29A5B0B57DA49A",
+            "result": "After 1st predicate passed, injected /tmp/build-arm64 sentinel failed 2nd predicate fail-fast (OUTER_EXIT=1)."
+          },
+          {
+            "predicate": "ORIGIN_LIB_LOADED",
+            "log": "gate3-evidence\\qemu-arm64-app-run-v7-neg-maps-fail.log",
+            "sha256": "88F0AC69AA19C7D3B448C594A5DF06EB7FADA89FA363D6CABF3C7A82FAA368D0",
+            "result": "Missing sentinel in /proc/$APP_PID/maps failed 1st maps predicate fail-fast (OUTER_EXIT=1)."
+          },
+          {
+            "predicate": "TMP_DECOY_IGNORED",
+            "log": "gate3-evidence\\qemu-arm64-app-run-v8-neg-maps-tmp.log",
+            "sha256": "2C719966EAD4EF85A0D7876485A11E10ED0A3D3530E21A71122C98A97CB3B241",
+            "result": "After 1st maps predicate passed, forced forbidden-map match failed 2nd maps predicate fail-fast (OUTER_EXIT=1)."
+          }
+        ],
+        "adversarial_reattack_results": [
+          "All 4 fail-fast predicates independently proven to reject with OUTER_EXIT=1",
+          "Full unfiltered LD_DEBUG=libs output (3,247 chars) preserved outside disposable guest in qemu-arm64-loader-probe-v8-full.log",
+          "Positive v8b run on hardened v4 passed all 4 assertions in guest shell and Python parent, created cache in 0700 root:root /var/cache/slint-coffee/fontconfig, passed test_coffee_machine, and completed 9-stage walkthrough (OUTER_EXIT=0)"
+        ]
+      },
+      "remediation_note": "Fixed and verified via 4-negative + 1-positive fail-fast adversarial gate. Operational assumption: /opt/slint-coffee is root-owned (0755/0644) and /var/cache/slint-coffee/fontconfig is root-only (0700)."
+    },
+    {
+      "id": "F-02",
+      "title": "QEMU ARM64 LinuxKMS build disables libseat and runs as root with Ctrl+Alt+Backspace kiosk exit",
+      "verdict": "confirmed",
+      "status": "Accepted intentional design",
+      "severity": "Medium",
+      "cvss_4_0": "CVSS:4.0/AV:P/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N (score 4.6, physical-kiosk context)",
+      "cvss_3_1": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H (score 5.7)",
+      "cwe": [
+        "CWE-250"
+      ],
+      "mitre_attack": [
+        "T1068"
+      ],
+      "confidence": "confirmed",
+      "affected_components": [
+        "gate3-evidence/build_arm64_v5.sh:41 (-DSLINT_FEATURE_BACKEND_LINUXKMS_LIBSEAT=OFF)",
+        "gate3-evidence/run_qemu_arm64_walkthrough_v8.py (root session inside minimal Debian 12 nocloud guest)"
+      ],
+      "description": "The ARM64 emulation build compiles with `SLINT_FEATURE_BACKEND_LINUXKMS_LIBSEAT=OFF` because the minimal Debian nocloud guest has no seatd/logind session daemon. Direct DRM/KMS and `/dev/input/event*` access therefore runs as `root`, and Slint's default LinuxKMS backend exits on `Ctrl+Alt+Backspace` if a physical USB keyboard is attached.",
+      "source_trace": "gate3-evidence/build_arm64_v5.sh:41 passes `-DSLINT_FEATURE_BACKEND_LINUXKMS_LIBSEAT=OFF`.",
+      "validation_and_adversarial_reattack": {
+        "observed": "Confirmed in qemu-arm64-app-run-v8b-pos-hardened.log (runs under root in minimal QEMU guest)."
+      },
+      "remediation_note": "Accepted intentional design for minimal QEMU emulation showcase. Production embedded Linux deployments must enable `SLINT_FEATURE_BACKEND_LINUXKMS_LIBSEAT=ON` with `seatd`/`systemd-logind`, run under an unprivileged kiosk UID, and disable VT/keyboard exit paths."
+    },
+    {
+      "id": "F-03",
+      "title": "Unsigned Windows demo executables/DLLs, missing MSVC Control Flow Guard (/guard:cf), and build-host path strings in slint_cpp.dll",
+      "verdict": "confirmed",
+      "status": "TODO",
+      "severity": "Low",
+      "cvss_4_0": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N (score 1.8)",
+      "cvss_3_1": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:L/A:N (score 2.2)",
+      "cwe": [
+        "CWE-345",
+        "CWE-200"
+      ],
+      "mitre_attack": [
+        "T1553.002"
+      ],
+      "confidence": "confirmed",
+      "affected_components": [
+        "gate3-evidence/slint-win-deploy-v3/slint-coffee.exe",
+        "gate3-evidence/slint-win-deploy-v3/slint_cpp.dll",
+        "qt-to-slint-demo/CMakeLists.txt"
+      ],
+      "description": "Delivered Windows PE binaries are unsigned (PE Authenticode security directory empty; no Authenticode signing cert configured for local POC), MSVC `/guard:cf` is absent from CMakeLists.txt and PE DllCharacteristics, and Rust panic/debug strings inside `slint_cpp.dll` retain local Cargo build-host paths.",
+      "source_trace": "Verified on gate3-evidence/slint-win-deploy-v3/slint-coffee.exe and slint_cpp.dll.",
+      "validation_and_adversarial_reattack": {
+        "observed": "Authenticode directory empty and GUARD_CF bit absent on both PEs; separate stripped-PATH local-load closure check passed in slint-win-deploy-final-verify.log."
+      },
+      "remediation_note": "TODO for production release pipeline: sign Windows PEs with organization Authenticode certificate, enable `/guard:cf` + `/Qspectre` + `--remap-path-prefix` in release CI."
+    },
+    {
+      "id": "F-04",
+      "title": "Supply-chain pinning & bundled Debian 12 OS library lifecycle notes (upstream Corrosion mutable tag v0.6.1; 41 Debian:12 OSV entries; url@2.5.8 unreachable DoS)",
+      "verdict": "confirmed",
+      "status": "TODO",
+      "severity": "Low",
+      "cvss_4_0": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N (score 2.3)",
+      "cvss_3_1": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L (score 4.8)",
+      "cwe": [
+        "CWE-1104",
+        "CWE-829"
+      ],
+      "mitre_attack": [
+        "T1195.001"
+      ],
+      "confidence": "confirmed",
+      "affected_components": [
+        "qt-to-slint-demo/build-win-vs/_deps/slint-src/api/cpp/CMakeLists.txt:78-80 (upstream Slint FetchContent Corrosion GIT_TAG v0.6.1)",
+        "qt-to-slint-demo/build-win-vs/_deps/slint-src/Cargo.lock (url@2.5.8 RUSTSEC-2026-0592)",
+        "gate3-evidence/qemu-arm64-bundle-v4/lib/*.so* (21 Debian 12 Bookworm arm64 shared libs)"
+      ],
+      "description": "While our CMakeLists.txt pins Slint itself to an immutable 40-char Git commit SHA (`5d235f5fbf237c74d18c1c6af4dd1821fe46acd0`), upstream Slint's C++ CMakeLists fetches Corrosion by mutable tag `v0.6.1`. Additionally, the ARM64 QEMU emulation bundle includes 21 Debian 12 Bookworm shared libraries which match 41 OSV Debian:12 tracker entries (7 per-CVE absent CLI/GLX exemptions, 34 retained under_investigation; 0 fixed-version events recorded in OSV Debian:12 as of 2026-11-28), and Slint's Cargo.lock includes `url@2.5.8` (RUSTSEC-2026-0592, unreachable in this app).",
+      "source_trace": "qt-to-slint-demo/build-win-vs/_deps/slint-src/api/cpp/CMakeLists.txt:78-80 + gate3-evidence/mythos-audit/vex-triage.json.",
+      "validation_and_adversarial_reattack": {
+        "observed": "Verified via normalized OSV querybatch (osv-arm64-debian12-batch-v2.json) and companion-provenance-manifest-v7b.json."
+      },
+      "remediation_note": "TODO for production: pin Corrosion by immutable commit SHA if vendoring, build ARM64 production images on Debian 13 Trixie / Yocto LTS, and update Slint when upstream bumps url to >=2.5.9."
+    },
+    {
+      "id": "F-05",
+      "title": "First-party C++20 memory safety, integer overflow, re-entrancy, and Qt/secret contamination hypotheses",
+      "verdict": "rejected",
+      "status": "Mitigated",
+      "severity": "Informational",
+      "cwe": [
+        "CWE-190",
+        "CWE-416",
+        "CWE-798"
+      ],
+      "confidence": "confirmed",
+      "affected_components": [
+        "qt-to-slint-demo/slint-coffee/src/coffee_machine.hpp",
+        "qt-to-slint-demo/slint-coffee/src/coffee_machine.cpp",
+        "qt-to-slint-demo/slint-coffee/src/app_controller.hpp",
+        "qt-to-slint-demo/slint-coffee/src/app_controller.cpp",
+        "qt-to-slint-demo/slint-coffee/src/main.cpp",
+        "qt-to-slint-demo/slint-coffee/ui/app_window.slint",
+        "qt-to-slint-demo/slint-coffee/assets/*.svg"
+      ],
+      "description": "Candidate hypotheses checked: (a) signed int64 subtraction in MonotonicTimerBridge::poll, (b) out-of-range drink_from_index fallback, (c) WeakHandle UAF across Slint callbacks/timer, (d) C++ exceptions crossing Rust extern C boundary, (e) compile-time/runtime SVG injection or external entity loads, (f) hardcoded secrets or Qt license/library residue.",
+      "disproof": "Disproved by full manual code review + Parasoft MISRA C++:2023 (279 rules, 0 violations across Windows Pro + WSL2 Standard executable contexts) + CTest 2/2 PASS + Gitleaks 0 secrets + Trivy v2 0 secrets + zero Qt symbols/imports. `MonotonicTimerBridge::poll` takes `std::chrono::steady_clock` (monotonic, non-negative deltas, saturated to int32_t); `app_controller.cpp` uses `slint::ComponentWeakHandle::lock()` and non-throwing `coffee_core` callbacks; `main.cpp` contains nested `try/catch` around `std::cerr`; all 8 SVGs are clean-room minimal vector assets with no scripts or external hrefs."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150" width="180" height="150">
+  <!-- Original GPLv3 steaming coffee cup vector art (dark theme) -->
+  <path d="M72 48 C68 36, 76 26, 72 14" fill="none" stroke="#9A9A9A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M90 44 C86 30, 95 20, 90 8" fill="none" stroke="#B5B5B5" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M108 48 C104 36, 112 26, 108 14" fill="none" stroke="#9A9A9A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M40 62 C40 106, 58 122, 90 122 C122 122, 140 106, 140 62 Z" fill="none" stroke="#E5C896" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M138 72 C158 72, 160 102, 134 104" fill="none" stroke="#E5C896" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="90" cy="134" rx="58" ry="8" fill="none" stroke="#757575" stroke-width="3"/>
+</svg>

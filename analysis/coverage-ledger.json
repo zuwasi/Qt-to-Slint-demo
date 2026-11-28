@@ -1,0 +1,165 @@
+{
+  "schema": "esl.mythos-coverage-ledger.v2",
+  "generated_utc": "2026-11-28T22:06:15.790700+00:00",
+  "target": "qt-to-slint-demo",
+  "units": [
+    {
+      "unit_id": "U-01",
+      "surface": "First-party C++20 sources (coffee_machine.hpp/.cpp, app_controller.hpp/.cpp, main.cpp, tests/*.cpp)",
+      "checks": [
+        {
+          "tool": "Parasoft C/C++test 2026.1.3 Professional (Windows MSVC, builtin://MISRA C++ 2023, 279 rules)",
+          "status": "completed_clean",
+          "outcome": "0 violations across prod (5/5 files including headers, 875 lines), core-test (3/3, 906 lines), gui-test (5/5, 1,063 lines); 0 suppressions/deviations; generated Slint header/source excluded explicitly and logged separately.",
+          "evidence": "gate3-evidence/parasoft-win-final-v2-*.log"
+        },
+        {
+          "tool": "Parasoft C/C++test 2026.1.3 Standard (WSL2 gcc_13-64, builtin://MISRA C++ 2023, 279 rules)",
+          "status": "completed_clean",
+          "outcome": "v4 TU-scoped BDF runs (3/2/3 TUs, 685/747/873 lines, cpptest.scope.adjuster.cu.enabled=false) = 0 violations; supplemented by v5 header-enabled scope check (cpptest.scope.adjuster.cu.enabled=true) documented in parasoft-misra-cpp2023-ledger.md.",
+          "evidence": "gate3-evidence/parasoft-wsl-final-v4-*.log"
+        },
+        {
+          "tool": "Manual C++20 security hunter review (memory safety, integer bounds, FFI callbacks, WeakHandle lifetimes)",
+          "status": "completed_clean",
+          "outcome": "0 confirmed code vulnerabilities (see F-05 disproof).",
+          "evidence": "gate3-evidence/mythos-audit/findings.json"
+        },
+        {
+          "tool": "cppcheck (local Windows install)",
+          "status": "failed_environment",
+          "outcome": "Exit 1: missing std.cfg in local cppcheck installation; NOT counted as a clean scan.",
+          "evidence": "gate3-evidence/mythos-audit/cppcheck-first-party.log"
+        },
+        {
+          "tool": "semgrep (p/cpp remote ruleset)",
+          "status": "failed_environment",
+          "outcome": "Exit 7: registry returned 404 for p/cpp; NOT counted as a clean scan.",
+          "evidence": "gate3-evidence/mythos-audit/semgrep-first-party.log"
+        }
+      ]
+    },
+    {
+      "unit_id": "U-02",
+      "surface": "Slint UI & Original GPLv3 SVG Assets (app_window.slint, 8 SVGs in slint-coffee/assets/)",
+      "checks": [
+        {
+          "tool": "Manual Slint/SVG security & provenance inspection + SHA-256 inventory",
+          "status": "completed_clean",
+          "outcome": "Zero <script>, zero external href/xlink/url(), zero Qt assets copied; 8 original SVGs hashed in companion-provenance-manifest-v7b.json.",
+          "evidence": "gate3-evidence/companion-provenance-manifest-v7b.json"
+        },
+        {
+          "tool": "Trivy fs v1 (trivy-first-party.log, preserved historical attempt)",
+          "status": "incomplete_unverified_exit",
+          "outcome": "Historical run lacked captured OUTER_EXIT and reported 0 detected config files (misconfiguration = non-coverage, not clean); preserved unmodified per R045-2 / R046.",
+          "evidence": "gate3-evidence/mythos-audit/trivy-first-party.log"
+        },
+        {
+          "tool": "Trivy fs v2 (--scanners vuln,secret on gate3-evidence/sbomator-delivered-input, OUTER_EXIT=0)",
+          "status": "completed_clean_scoped",
+          "outcome": "OUTER_EXIT=0; 1 Cargo.lock result with 978 packages, 0 reported vulnerabilities and 0 secrets. Misconfiguration scanner was deliberately omitted (non-coverage, not clean), and Cargo.lock scanning does not analyze C++/Slint/SVG semantics.",
+          "evidence": "gate3-evidence/mythos-audit/trivy-first-party-v2.log"
+        }
+      ]
+    },
+    {
+      "unit_id": "U-03",
+      "surface": "Rust / Slint v1.19.1 Supply Chain (Cargo.lock 978 crates -> 458 unique package candidates across 5 native-host build contexts)",
+      "checks": [
+        {
+          "tool": "SBOMator v1.4.14 on delivered CMake project (sbomator-delivered-project)",
+          "status": "completed_coverage_failed_preserved",
+          "outcome": "Detected cmake (c/c++); language gate dropped 978 Cargo crates (retained 1 component with literal ${SLINT_PINNED_COMMIT} version -> R042-1; 61 orphaned vulns preserved in metadata). Retained transparently as failed-coverage raw evidence.",
+          "evidence": "gate3-evidence/sbomator-delivered-project-scan.log"
+        },
+        {
+          "tool": "SBOMator v1.4.14 on genuine upstream Slint Cargo.toml + Cargo.lock (sbomator-slint-cargo-lock, simple_local + OSV + Grype + HalluSquat + Gitleaks)",
+          "status": "completed_with_findings",
+          "outcome": "978/978 Cargo.lock components recognized (workspace lockfile scope), 0 secrets, 0 HalluSquat suspicious crates, 11 OSV advisories, 11 CycloneDX VEX statements, 5,364 KB HTML report; 618 unresolved licenses and manifest-only hashes noted per R043.",
+          "evidence": "gate3-evidence/sbomator-slint-cargo-lock-scan.log"
+        },
+        {
+          "tool": "Native-host per-target `cargo tree --locked` provenance generator v7 (Windows contexts on Windows MSVC host; Linux/ARM64 contexts on WSL2 Linux host; proc-macro boundary BFS; package-level dependency candidates)",
+          "status": "completed_clean",
+          "outcome": "458 unique package candidates across 5 native-host graphs (Win 246/41/17=304, WSL2 331/49/20=400, ARM64 227/38/15=280, slint-compiler Win 206/37/5=248, slint-compiler Linux 199/35/6=240); 0 missing Cargo.lock checksums; raw outputs in gate3-evidence/raw-cargo-tree-v7b/.",
+          "evidence": "gate3-evidence/companion-provenance-gen-v7b.log"
+        },
+        {
+          "tool": "Grype on slint-src checkout + live OSV API full raw JSON fetch + ripgrep url::Url::origin reachability search",
+          "status": "completed_with_findings",
+          "outcome": "Grype 14 matches (11 unique GHSAs, upstream-only tests/pnpm-docs/GHA); url-origin-reachability-v2.log (OUTER_EXIT=0) confirms 0 url::Url::origin()/quirks::origin() calls in slint-src & webbrowser-1.2.7; all 11 Cargo OSV + 50 orphaned NVD tiff FP records reconciled in vex-triage.json.",
+          "evidence": "gate3-evidence/mythos-audit/vex-triage.json"
+        }
+      ]
+    },
+    {
+      "unit_id": "U-04",
+      "surface": "Delivered Windows x64 Bundle (gate3-evidence/slint-win-deploy-v3, 5 files, 22,670,736 bytes)",
+      "checks": [
+        {
+          "tool": "SBOMator v1.4.14 on PE-only deploy dir (sbomator-win-deploy)",
+          "status": "completed_coverage_failed_preserved",
+          "outcome": "0 components detected on PE-only directory; preserved honestly as non-coverage evidence.",
+          "evidence": "gate3-evidence/sbomator-win-deploy-scan.log"
+        },
+        {
+          "tool": "Stripped-PATH local closure + PE header/Authenticode/CFG inspection + companion provenance v7",
+          "status": "completed_with_findings",
+          "outcome": "Zero Qt DLLs; local closure PASS (OUTER_EXIT=0); Authenticode NotSigned & missing /guard:cf recorded as F-03.",
+          "evidence": "gate3-evidence/slint-win-deploy-final-verify.log"
+        }
+      ]
+    },
+    {
+      "unit_id": "U-05",
+      "surface": "Delivered WSL2 Ubuntu 24.04 x86_64 Runtime Closure (13 system shared libs)",
+      "checks": [
+        {
+          "tool": "Fail-closed live ldd + dpkg-query + SHA-256 (collect_wsl_provenance_v6.py, raw command log + negative missing-binary test) + OSV Ubuntu:24.04:LTS querybatch",
+          "status": "completed_with_findings",
+          "outcome": "13/13 Ubuntu system libs RESOLVED (0 unresolved, UNC realpath hashes independently verified in R045); raw ldd/dpkg-query preserved in wsl2-provenance-raw-v7b.json; negative missing-binary test failed closed (OUTER_EXIT=1); 8 Ubuntu:24.04:LTS OSV entries recorded under host OS patch responsibility.",
+          "evidence": "gate3-evidence/wsl2-provenance-raw-v7b.json"
+        }
+      ]
+    },
+    {
+      "unit_id": "U-06",
+      "surface": "Delivered QEMU Debian 12 aarch64 Bundle (gate3-evidence/qemu-arm64-bundle-v4, 29 files, 37,365,208 bytes)",
+      "checks": [
+        {
+          "tool": "ELF hardening inspection (readelf -h/-lW/-dW/-sW on slint-coffee, test_coffee_machine, libslint_cpp.so)",
+          "status": "completed_clean",
+          "outcome": "All 3 binaries verified GNU_RELRO + BIND_NOW + GNU_STACK RW; executables PIE + __stack_chk_fail + DT_RUNPATH=$ORIGIN/lib; zero /tmp paths; libslint_cpp.so lack of DT_RUNPATH & canary symbols explicitly disclosed.",
+          "evidence": "gate3-evidence/arm64-elf-hardening-audit-v4b.log"
+        },
+        {
+          "tool": "QEMU ARM64 fail-fast adversarial re-attack gate (1 positive v8b + 4 independent predicate negatives + full unfiltered LD_DEBUG=libs capture)",
+          "status": "completed_clean",
+          "outcome": "All 4 predicates independently failed non-zero (OUTER_EXIT=1) in v7-neg-v3-hijack, v8-neg-loader-tmp, v7-neg-maps-fail, and v8-neg-maps-tmp; full 3,247-char LD_DEBUG=libs saved in qemu-arm64-loader-probe-v8-full.log; hardened v4 positive v8b passed all assertions + core test + 9-stage UI (OUTER_EXIT=0).",
+          "evidence": "gate3-evidence/qemu-arm64-app-run-v8b-pos-hardened.log"
+        },
+        {
+          "tool": "Debian 12 arm64 dpkg-query provenance (qemu-arm64-bundle-v4-verify.log) + normalized OSV Debian:12 querybatch v2 (20/20 source packages incl. libdrm)",
+          "status": "completed_with_findings",
+          "outcome": "21/21 bundled .so + fonts-dejavu-core 2.37-6 RESOLVED with disk SHA-256 match. Preserved failed inline attempt (osv-arm64-debian12-v2.log, SyntaxError, OUTER_EXIT=1) was superseded by refresh_advisories_v2.py (osv-arm64-debian12-and-index-v2.log, OUTER_EXIT=0), querying all 20 normalized packages (libdrm@2.4.114-1+b1: 0 hits; 41 total Debian:12 entries: 7 per-CVE absent CLI/GLX exemptions, 34 retained under_investigation; 0 fixed-version events in OSV Debian:12 as of 2026-11-28).",
+          "evidence": "gate3-evidence/mythos-audit/osv-arm64-debian12-and-index-v2.log"
+        }
+      ]
+    }
+  ],
+  "deliberately_skipped_surfaces": [
+    {
+      "surface": "AI / LLM / MCP security (OWASP LLM/ASI, SkillSpector, PyRIT)",
+      "reason": "No AI, LLM, RAG, agent, or MCP components exist in qt-to-slint-demo."
+    },
+    {
+      "surface": "Network / TLS / Web / SQL / Auth fuzzing",
+      "reason": "Offline local GUI kiosk with zero network sockets, zero HTTP clients/servers, zero SQL databases, and zero authentication flows."
+    },
+    {
+      "surface": "Endor Labs MCP (`mcp__endor_cli_tools__*`)",
+      "reason": "Not connected in this session; substituted with SBOMator v1.4.14, Trivy, Grype, live OSV.dev API, cve_lookup.py, and Parasoft MISRA C++:2023."
+    }
+  ]
+}

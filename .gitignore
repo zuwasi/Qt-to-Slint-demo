@@ -1,0 +1,29 @@
+# Build directories
+build*/
+out/
+cmake-build-*/
+
+# Parasoft & IDE working files
+.cpptest/
+*.bdf
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.suo
+*.user
+.vs/
+
+# Ephemeral secrets / local license files (never commit!)
+*license*.properties
+*dtp*.properties
+*.key
+*.pem
+
+# Large local QEMU images / caches
+*.qcow2
+*.img
+*.iso
+__pycache__/
+*.pyc
