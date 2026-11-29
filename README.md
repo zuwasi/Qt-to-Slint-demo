@@ -3,6 +3,8 @@
 An end-to-end engineering proof of concept by **Engineering Software Lab (ESL)** migrating the upstream Qt Quick Coffee Machine demo into a **Qt-free C++20 + Slint v1.19.1** application, verified across **three OS/architecture targets**, **Parasoft C/C++test 2026.1.3 MISRA C++:2023**, **SBOMator v1.4.14**, and **Claude Mythos CVE/security workflows**.
 
 - **License:** `GPL-3.0-only` (see [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md))
+- **Narrated Demo Video (YouTube, 4m 38s):** [Qt 6.10.3 to Slint 1.19.1 C++20 Migration: 3.76x Smaller, 0 MISRA C++:2023, SBOM & VEX](https://www.youtube.com/watch?v=aYaFVF-IWnw)
+- **Interactive Technical Deck (12 slides):** https://zuwasi.github.io/Public-html-pages/qt-to-slint-demo/technical/
 - **Upstream Qt reference (linked by URL only; 0 Qt libraries linked, 0 Qt source files or artwork copied):** [Qt 6.10.3 Coffee Machine Example (`qt/qtdoc` tag `v6.10.3`)](https://github.com/qt/qtdoc/tree/v6.10.3/examples/demos/coffee)
 - **Pinned Slint framework:** `slint-ui/slint` `v1.19.1` (commit `5d235f5fbf237c74d18c1c6af4dd1821fe46acd0`)
 
